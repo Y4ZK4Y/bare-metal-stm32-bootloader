@@ -7,10 +7,10 @@
 // set cpu clock and frequency and the hardware that does this job 
 static void clock_setup(void) {
     //rcc_clock_Setup_pll(&rcc_hsi_configs[RCC_CLOCK_3V3_84MHZ]);
-   //rcc_clock_Setup_pll(&clock);
-   rcc_osc_on(RCC_HSI16); // ? not sure
+   rcc_clock_setup_pll(&rcc_hsi16_configs[RCC_CLOCK_VRANGE1_80MHZ]);
+   //rcc_osc_on(RCC_HSI16); // ? not sure
 
-}   
+} 
 
 // we wanna configure the pin we wanna talk to - the LED pin
 // gpio mode setup -- pass the port - mode - pull up pull down - gpio
