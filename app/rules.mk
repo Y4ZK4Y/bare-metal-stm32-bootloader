@@ -51,7 +51,8 @@ CSTD		?= -std=c99
 # Source files
 
 #OBJS		+= $(BINARY).o
-SRCS := $(wildcard $(SRC_DIR)/*.c)
+#SRCS := $(wildcard $(SRC_DIR)/*.c)
+SRCS := $(shell find $(SRC_DIR) -name '*.c')
 OBJS := $(SRCS:.c=.o)
 
 
@@ -122,6 +123,8 @@ TGT_CXXFLAGS	+= -fno-common -ffunction-sections -fdata-sections
 TGT_CPPFLAGS	+= -MD
 TGT_CPPFLAGS	+= -Wall -Wundef
 TGT_CPPFLAGS	+= $(DEFS)
+TGT_CPPFLAGS += -Iinc
+
 
 ###############################################################################
 # Linker flags
